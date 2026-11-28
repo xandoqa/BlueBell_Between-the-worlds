@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/capa-bluebell.jpg" alt="Capa do quadrinho BlueBell nº 1" width="320">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bluebell-logo-branca.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bluebell-logo-azul.png">
+  <img src="docs/assets/bluebell-logo-azul.png" alt="BlueBell" width="320">
+</picture>
 
 # BlueBell – Between the Two Worlds
 
