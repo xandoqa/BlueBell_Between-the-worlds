@@ -13,6 +13,9 @@
 ![Status](https://img.shields.io/badge/status-pr%C3%A9--produ%C3%A7%C3%A3o-orange)
 ![Godot](https://img.shields.io/badge/Godot-.NET-478CBF?logo=godotengine&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white)
+![Shaders](https://img.shields.io/badge/Godot_Shaders-478CBF?logo=godotengine&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![GDScript](https://img.shields.io/badge/GDScript-355570?logo=godotengine&logoColor=white)
 ![Blender](https://img.shields.io/badge/Blender-F5792A?logo=blender&logoColor=white)
 ![Krita](https://img.shields.io/badge/Krita-3BABFF?logo=krita&logoColor=white)
 
@@ -51,10 +54,21 @@ A baleia não é só um elemento da história: ela é a companheira de Joshua e 
 
 ## Tecnologias
 
+### Linguagens
+
+| Linguagem | Papel no projeto |
+|---|---|
+| **C#** | Linguagem principal: toda a lógica do jogo (movimento, combate, diário, missões, IA, salvamento, interface) |
+| **Godot Shading Language** | Shaders da identidade visual: contorno, cel-shading, cores chapadas, água, céu, nuvens e efeitos de magia |
+| **Python** | Automação do Blender: exportação em lote, padronização de assets e validação antes da Godot |
+| **GDScript** | Complementar: ferramentas e plugins do editor, protótipos rápidos e leitura de tutoriais |
+| C++ (GDExtension) | Reservado para gargalos de desempenho comprovados; não usado por enquanto |
+
+### Ferramentas
+
 | Ferramenta | Uso |
 |---|---|
 | [Godot Engine](https://godotengine.org) (.NET) | Engine principal |
-| C# | Linguagem principal pretendida |
 | [Blender](https://www.blender.org) | Modelagem 3D de cenários, objetos e ambientes |
 | [Krita](https://krita.org) | Ilustração, concept art, personagens e texturas |
 | Adobe Photoshop | Concept art e materiais visuais |
@@ -65,6 +79,7 @@ A baleia não é só um elemento da história: ela é a companheira de Joshua e 
 .
 ├── docs/            # documento central de desenvolvimento (GDD), modelos e exportações
 ├── design/          # concept art, referências e mapas
+├── tools/blender/   # scripts Python de automação do Blender
 ├── assets-source/   # arquivos-fonte de arte (.blend, .kra, .psd) via Git LFS
 └── game/            # projeto Godot (a ser criado)
 ```

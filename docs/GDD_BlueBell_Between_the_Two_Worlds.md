@@ -1,7 +1,7 @@
 ---
 titulo: "BlueBell – Between the Two Worlds"
 tipo: "Documento Central de Desenvolvimento (GDD + Documentação Técnica + Acompanhamento)"
-versao: "0.1.0"
+versao: "0.2.0"
 status: "Pré-produção e planejamento inicial"
 desenvolvedor: "Alexandre Rodrigues Costa"
 estudio: "Tirelli & Xande Comics"
@@ -26,9 +26,9 @@ tags: [bluebell, gdd, godot, csharp, gamedev]
 | **Universo de origem** | Quadrinho *BlueBell*, de Alexandre Rodrigues Costa ([GlobalComix](https://globalcomix.com/read/56591e86-8f1a-4d8d-b304-b836187b0e36/28)) |
 | **Status** | Pré-produção e planejamento inicial |
 | **Engine** | Godot Engine |
-| **Linguagem principal pretendida** | C# |
-| **Repositório** | [github.com/xandoqa/BlueBell_Between-the-worlds](https://github.com/xandoqa/BlueBell_Between-the-worlds) (privado) |
-| **Versão do documento** | 0.1.0 |
+| **Linguagens** | C# (principal) · Godot Shading Language · Python (Blender) · GDScript (complementar) |
+| **Repositório** | [github.com/xandoqa/BlueBell_Between-the-worlds](https://github.com/xandoqa/BlueBell_Between-the-worlds) (público durante a pré-produção) |
+| **Versão do documento** | 0.2.0 |
 | **Última atualização** | 2026-11-28 |
 
 ---
@@ -188,7 +188,7 @@ O jogador controla **Joshua**, um mago, biólogo e explorador que viaja entre il
 | Desenvolvimento gradual por uma pessoa, com apoio de IA | [DEFINIDO] |
 | Aprender desenvolvimento de jogos e Godot durante o projeto | [DEFINIDO] |
 | Priorizar ferramentas gratuitas e acessíveis | [DEFINIDO] |
-| Manter o repositório do jogo privado | [DEFINIDO] |
+| Repositório do jogo público durante a pré-produção (visibilidade pode ser revista) | [DEFINIDO] — DEC-009 |
 | Chegar a um protótipo jogável antes de expandir o mundo | [SUGESTÃO] — ver [Roadmap](#31-roadmap-de-desenvolvimento) |
 
 ### 3.3 Definição de “primeira versão jogável”
@@ -866,14 +866,34 @@ Mapa de dependências entre sistemas — útil para decidir a ordem de implement
 | Ferramenta | Uso | Custo | Status |
 |---|---|---|---|
 | **Godot Engine** | Engine principal | Gratuita (MIT) | [DEFINIDO] |
-| **C#** | Linguagem de programação principal pretendida | Gratuita | [DEFINIDO] |
+| **C#** | Linguagem principal: toda a lógica do jogo (movimento, combate, diário, missões, IA, salvamento, UI) | Gratuita | [DEFINIDO] |
+| **Godot Shading Language** | Shaders: identidade visual (contorno, cel-shading, cores chapadas, água, céu, nuvens, efeitos de magia) | Gratuita | [DEFINIDO] |
+| **Python** | Automação do Blender (exportação em lote, padronização de nomes/escala, colisões, validação de assets) | Gratuita | [DEFINIDO] |
+| **GDScript** | Complementar: leitura de tutoriais, ferramentas e plugins do editor, testes rápidos | Gratuita | [DEFINIDO] |
+| **C++ (GDExtension)** | Reservado: só se um trecho específico tiver gargalo de desempenho em C# | Gratuita | [PROPOSTA] — não usar por enquanto |
 | **Blender** | Modelagem 3D de cenários, objetos, estruturas, ambientes e outros assets | Gratuita | [DEFINIDO] |
 | **Adobe Photoshop** | Arte conceitual, materiais visuais, ilustrações | Pago (assinatura) | [DEFINIDO] |
 | **Krita** | Ilustração, arte conceitual, design de personagens, texturas, desenhos | Gratuita | [DEFINIDO] |
-| **Git + GitHub** | Versionamento (repositório privado) | Gratuito | [DEFINIDO] |
+| **Git + GitHub** | Versionamento | Gratuito | [DEFINIDO] |
 | **Claude e outras IAs** | Aprendizado, programação, documentação, revisão de código, bugs, organização | — | [DEFINIDO] |
 
-### 25.2 Notas importantes sobre Godot + C#
+### 25.2 Divisão de linguagens
+
+**[DEFINIDO]** (ver DEC-008):
+
+| Linguagem | Onde é usada | Onde não é usada |
+|---|---|---|
+| C# | Todos os sistemas do jogo, em `game/scripts/` | — |
+| Godot Shading Language | Arquivos `.gdshader` em `game/assets/shaders/` | Lógica de jogo |
+| Python | Scripts do Blender em `tools/blender/` (fora do projeto Godot) | Dentro do jogo |
+| GDScript | Ferramentas do editor (`@tool`), plugins em `game/addons/`, protótipos descartáveis | Sistemas do jogo (evitar dividir um sistema entre C# e GDScript) |
+| C++ (GDExtension) | Apenas se houver gargalo comprovado por medição | Qualquer outra coisa |
+
+**Por que essa fronteira:** chamar código de uma linguagem pela outra na Godot funciona, mas é desajeitado (sem tipagem entre elas, chamadas por nome). Manter cada linguagem no seu papel evita esse atrito.
+
+**Por onde começar:** C# na Fase 1; shaders a partir do primeiro estudo de estilo visual (DT-11); Python quando a exportação manual de assets do Blender começar a ficar repetitiva; GDScript conforme a necessidade de ler tutoriais.
+
+### 25.3 Notas importantes sobre Godot + C#
 
 - É preciso baixar a **versão .NET** da Godot (há duas versões no site: a padrão, só com GDScript, e a .NET, com suporte a C#). Também é necessário instalar o **.NET SDK**.
 - A maior parte dos tutoriais e da documentação da comunidade está em **GDScript**. Traduzir exemplos para C# é simples (a API é a mesma, com nomes em PascalCase), e uma IA ajuda bem nisso — mas é bom saber disso desde o início.
@@ -962,6 +982,8 @@ BlueBell_Between-the-worlds/
 │   ├── concept-art/              # artes conceituais exportadas (PNG/JPG)
 │   ├── referencias/              # imagens de referência
 │   └── mapas/                    # rascunhos de mapa e geografia
+├── tools/
+│   └── blender/                  # scripts Python de automação do Blender
 ├── assets-source/                # arquivos-fonte de arte (via Git LFS)
 │   ├── blender/                  # .blend
 │   ├── krita/                    # .kra
@@ -999,7 +1021,7 @@ game/
 │   ├── textures/
 │   ├── sprites/
 │   ├── materials/
-│   ├── shaders/
+│   ├── shaders/              # .gdshader (Godot Shading Language)
 │   ├── audio/
 │   └── fonts/
 └── addons/                   # plugins de terceiros
@@ -1019,7 +1041,7 @@ game/
 | 2. Arte conceitual | Krita / Photoshop | Esboços | Concept final (PNG) + fonte (`.kra`/`.psd`) | `design/concept-art/` + `assets-source/` |
 | 3. Modelagem | Blender | Concept | `.blend` | `assets-source/blender/` |
 | 4. Texturização | Blender + Krita | Modelo | Texturas (PNG) | `game/assets/textures/` |
-| 5. Exportação | Blender | `.blend` | `.glb` (glTF 2.0) | `game/assets/models/` |
+| 5. Exportação | Blender (+ scripts Python em `tools/blender/`, quando houver) | `.blend` | `.glb` (glTF 2.0) | `game/assets/models/` |
 | 6. Importação | Godot | `.glb` | Cena herdada/configurada | `game/scenes/...` |
 | 7. Teste no jogo | Godot | Cena | Ajustes de escala, colisão, material | — |
 
@@ -1052,7 +1074,7 @@ Estas decisões **não foram tomadas**. Para cada uma, há opções e o impacto 
 | DT-02 | **Isométrica verdadeira ou top-down 3/4 (estilo *A Link to the Past*)?** | Ângulo da câmera, rotação do mundo | Afeta design de níveis, leitura do cenário e controles WASD | No protótipo de câmera |
 | DT-03 | **Câmera fixa ou rotacionável?** | Fixa / rotação em passos de 90° / livre | Rotação complica controles, oclusão e arte | No protótipo de câmera |
 | DT-04 | **Versão da Godot** | Última versão 4.x estável .NET | Trocar de versão maior no meio do projeto é custoso | Fase 0 |
-| DT-05 | **Só C# ou C# + GDScript?** | C# puro / GDScript para scripts simples e C# para sistemas | Facilidade de seguir tutoriais × consistência | Fase 1 |
+| DT-05 | ~~Só C# ou C# + GDScript?~~ | **Decidida em DEC-008:** C# principal, shaders, Python no Blender, GDScript complementar | — | Decidida |
 | DT-06 | **Como as ilhas são carregadas?** | Uma cena por ilha com transição / mundo contínuo com streaming | Define se o voo livre entre ilhas é viável | Antes do protótipo de viagem |
 | DT-07 | **Formato dos dados** | `Resource` (`.tres`) / JSON / misto | Facilidade de edição × portabilidade | No protótipo do diário |
 | DT-08 | **Sistema de salvamento** | Arquivo JSON / Resource serializado / binário | Segurança, facilidade de depurar, versionamento de saves | Antes da fatia vertical |
@@ -1108,7 +1130,7 @@ Regra principal: **não implementar todas as mecânicas ao mesmo tempo.** Cada f
 **Objetivo:** ambiente pronto e documentação central ativa.
 
 - [x] Criar o documento central de desenvolvimento (este documento)
-- [ ] Subir documentação e estrutura de pastas para o repositório privado
+- [x] Subir documentação e estrutura de pastas para o repositório
 - [ ] Configurar Git LFS para arquivos de arte
 - [ ] Instalar Godot (versão .NET) e .NET SDK
 - [ ] Configurar editor de código (VS Code ou Rider) com depuração C#
@@ -1123,7 +1145,8 @@ Regra principal: **não implementar todas as mecânicas ao mesmo tempo.** Cada f
 
 - [ ] Fazer o tutorial oficial “Your first 2D game” e/ou “Your first 3D game” em C#
 - [ ] Anotar aprendizados neste documento (seção de bugs/soluções e testes)
-- [ ] Decidir DT-05 (C# puro ou misto) e DT-15 (assets de terceiros em protótipos)
+- [x] Decidir DT-05 (linguagens) — ver DEC-008
+- [ ] Decidir DT-15 (assets de terceiros em protótipos)
 
 **Pronto quando:** você consegue criar uma cena com personagem que anda, colide e reage a um sinal sem seguir tutorial.
 
@@ -1215,9 +1238,11 @@ Toda decisão relevante é registrada aqui, com data e motivo. Decisões não s�
 | DEC-003 | 2026-11-28 | Câmera isométrica, com *A Link to the Past* como referência de perspectiva e exploração | Definição do autor | — | Ativa (detalhes em DT-02) |
 | DEC-004 | 2026-11-28 | Protagonista: Joshua (mago, biólogo, explorador) com sua baleia | Definição do autor | — | Ativa |
 | DEC-005 | 2026-11-28 | Diário como sistema central, com papel na progressão | Definição do autor | — | Ativa |
-| DEC-006 | 2026-11-28 | Repositório do jogo mantido privado | Definição do autor | — | Ativa |
+| DEC-006 | 2026-11-28 | Repositório do jogo mantido privado | Definição do autor | — | Substituída por DEC-009 |
 | DEC-007 | 2026-11-28 | Ferramentas de arte: Blender, Photoshop, Krita; priorizar ferramentas gratuitas | Definição do autor | — | Ativa |
-| DEC-008 | | | | | |
+| DEC-008 | 2026-11-28 | Linguagens: C# (lógica do jogo), Godot Shading Language (visual), Python (automação do Blender), GDScript (complementar: ferramentas, plugins, protótipos); C++ via GDExtension só em caso de gargalo comprovado | Cada parte do desenvolvimento usa a linguagem nativa da sua ferramenta; C# segue como base | C# puro; C# + GDScript em sistemas misturados | Ativa |
+| DEC-009 | 2026-11-28 | Repositório público durante a pré-produção | O desenvolvimento ainda não começou; a visibilidade pode ser revista depois | Manter privado desde já | Ativa |
+| DEC-010 | | | | | |
 
 ---
 
@@ -1252,8 +1277,6 @@ Para problemas que não são bugs do jogo — configuração, ferramenta, aprend
 ### 35.1 Agora (próximas tarefas)
 
 - [ ] Revisar este documento e corrigir/ajustar o que não estiver fiel à sua visão
-- [ ] Subir a documentação e a estrutura de pastas para o repositório privado
-- [ ] Adicionar o BlueBell ao README do perfil do GitHub
 - [ ] Instalar Godot .NET + .NET SDK + editor de código
 - [ ] Escrever o pitch curto (seção 1.1)
 
@@ -1273,6 +1296,9 @@ Para problemas que não são bugs do jogo — configuração, ferramenta, aprend
 ### 35.4 Concluídas
 
 - [x] Estruturar o documento central de desenvolvimento (2026-11-28)
+- [x] Subir a documentação e a estrutura de pastas para o repositório (2026-11-28)
+- [x] Adicionar o BlueBell ao README do perfil do GitHub (2026-11-28)
+- [x] Definir as linguagens do projeto — DEC-008 (2026-11-28)
 
 ---
 
@@ -1309,7 +1335,7 @@ Registre aqui tudo que for **cortado, adiado ou ampliado**, com o motivo.
 |---|---|---|---|---|
 | RSK-01 | **Escopo de mundo aberto grande demais** para uma pessoa | Alta | Alto | Começar com uma ilha; fatia vertical antes de expandir; registrar cortes de escopo |
 | RSK-02 | Curva de aprendizado da Godot + game dev | Alta | Médio | Fase 1 dedicada a aprendizado; protótipos pequenos |
-| RSK-03 | Menos material de estudo em C# do que em GDScript | Média | Baixo–médio | Traduzir exemplos com ajuda de IA; considerar DT-05 |
+| RSK-03 | Menos material de estudo em C# do que em GDScript | Média | Baixo–médio | Traduzir exemplos com ajuda de IA; GDScript como linguagem complementar de leitura (DEC-008) |
 | RSK-04 | Produção de arte 3D (modelagem, rig, animação) consome muito tempo | Alta | Alto | Definir estilo visual econômico (DT-11); greybox até a fatia vertical |
 | RSK-05 | Sistema de voo complexo (câmera, física, carregamento) | Média | Alto | Viagem por mapa primeiro; voo livre só depois de validado |
 | RSK-06 | Dependência de IA gerar código que você não entende | Média | Médio | Pedir explicações; revisar todo código antes de commitar; anotar aprendizados |
@@ -1326,13 +1352,15 @@ Registre aqui tudo que for **cortado, adiado ou ampliado**, com o motivo.
 
 - Quadrinho *BlueBell* — GlobalComix: <https://globalcomix.com/read/56591e86-8f1a-4d8d-b304-b836187b0e36/28>
 - GitHub do autor: <https://github.com/xandoqa>
-- Repositório do projeto (privado): <https://github.com/xandoqa/BlueBell_Between-the-worlds>
+- Repositório do projeto: <https://github.com/xandoqa/BlueBell_Between-the-worlds>
 
 ### 38.2 Documentação técnica
 
 - Godot Engine: <https://godotengine.org>
 - Documentação oficial da Godot: <https://docs.godotengine.org>
 - C# na Godot (seção “Scripting → C#/.NET” da documentação oficial)
+- Shaders na Godot (seção “Shaders” da documentação oficial)
+- API Python do Blender: <https://docs.blender.org/api/current/>
 - Blender: <https://www.blender.org>
 - Krita: <https://krita.org>
 - Git LFS: <https://git-lfs.com>
@@ -1354,5 +1382,6 @@ Registre aqui tudo que for **cortado, adiado ou ampliado**, com o motivo.
 
 | Versão | Data | Autor | Alterações |
 |---|---|---|---|
+| 0.2.0 | 2026-11-28 | Alexandre Rodrigues Costa (com apoio de IA) | Definição das linguagens do projeto (DEC-008, encerra DT-05): seções 25.1 e 25.2, pasta `tools/blender/`, pipeline de assets, riscos e referências; repositório público durante a pré-produção (DEC-009) |
 | 0.1.0 | 2026-11-28 | Alexandre Rodrigues Costa (com apoio de IA) | Criação do documento central: organização das definições iniciais, estrutura de GDD, decisões técnicas pendentes, plano de protótipos, roadmap até protótipo jogável, registros e modelos |
 | | | | |
