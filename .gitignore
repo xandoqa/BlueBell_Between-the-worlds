@@ -1,0 +1,51 @@
+# --- Godot 4 ---
+.godot/
+/android/
+*.import.bak
+export_presets.cfg.bak
+# Exportações locais (builds)
+/build/
+/exports/
+game/build/
+game/exports/
+
+# --- .NET / C# (Godot .NET) ---
+.mono/
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+data_*/
+mono_crash.*.json
+
+# --- Editores ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# --- Blender ---
+*.blend1
+*.blend2
+*.blend@
+
+# --- Krita / Photoshop (arquivos temporários e backups) ---
+*.kra~
+*.kra-autosave.kra
+*~
+
+# --- Obsidian (configurações locais do cofre) ---
+.obsidian/workspace*.json
+.obsidian/cache
+
+# --- Sistema operacional ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
